@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>Marketing Dashboard</h1>
+      <span class="subtitle">Unified cross-channel analytics</span>
+    </div>
+    <div class="header-right">
+      <div class="date-picker">
+        <label for="startDate">From</label>
+        <input type="date" id="startDate">
+        <label for="endDate">To</label>
+        <input type="date" id="endDate">
+        <button id="refreshBtn" class="btn-primary">Refresh</button>
+      </div>
+      <span id="lastUpdated" class="last-updated"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- KPI Cards Row -->
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value" id="kpiRevenue">--</div>
+        <div class="kpi-sub" id="kpiRevenueROAS"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ad Spend</div>
+        <div class="kpi-value" id="kpiAdSpend">--</div>
+        <div class="kpi-sub" id="kpiROAS"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Website Sessions</div>
+        <div class="kpi-value" id="kpiSessions">--</div>
+        <div class="kpi-sub" id="kpiBounceRate"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Leads</div>
+        <div class="kpi-value" id="kpiLeads">--</div>
+        <div class="kpi-sub" id="kpiCPL"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Conversions</div>
+        <div class="kpi-value" id="kpiConversions">--</div>
+        <div class="kpi-sub" id="kpiCAC"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Email Open Rate</div>
+        <div class="kpi-value" id="kpiEmailOpen">--</div>
+        <div class="kpi-sub" id="kpiEmailClick"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Social Engagement</div>
+        <div class="kpi-value" id="kpiSocialEng">--</div>
+        <div class="kpi-sub" id="kpiFollowers"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CRM Win Rate</div>
+        <div class="kpi-value" id="kpiWinRate">--</div>
+        <div class="kpi-sub" id="kpiAvgDeal"></div>
+      </div>
+    </section>
+
+    <!-- Charts Row 1: Traffic & Revenue -->
+    <section class="chart-row">
+      <div class="chart-card wide">
+        <h3>Website Traffic & Ad Revenue Over Time</h3>
+        <canvas id="trafficRevenueChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Traffic Sources</h3>
+        <canvas id="trafficSourcesChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Charts Row 2: Channel Performance & Funnel -->
+    <section class="chart-row">
+      <div class="chart-card">
+        <h3>Marketing Funnel</h3>
+        <canvas id="funnelChart"></canvas>
+      </div>
+      <div class="chart-card wide">
+        <h3>Channel Performance Comparison</h3>
+        <canvas id="channelChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Charts Row 3: Social & Email & Ads -->
+    <section class="chart-row three-col">
+      <div class="chart-card">
+        <h3>Social Media by Platform</h3>
+        <canvas id="socialChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Email Campaign Performance</h3>
+        <canvas id="emailChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Ad Spend by Platform</h3>
+        <canvas id="adsChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Charts Row 4: CRM Pipeline & Daily Spend vs Revenue -->
+    <section class="chart-row">
+      <div class="chart-card">
+        <h3>CRM Pipeline</h3>
+        <canvas id="pipelineChart"></canvas>
+      </div>
+      <div class="chart-card wide">
+        <h3>Daily Ad Spend vs Revenue</h3>
+        <canvas id="spendRevenueChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Data Tables -->
+    <section class="tables-row">
+      <div class="table-card">
+        <h3>Top Performing Pages</h3>
+        <table id="topPagesTable">
+          <thead><tr><th>Page</th><th>Pageviews</th><th>Avg Time (s)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="table-card">
+        <h3>Top Ad Campaigns</h3>
+        <table id="topCampaignsTable">
+          <thead><tr><th>Campaign</th><th>Platform</th><th>Spend</th><th>Conv.</th><th>ROAS</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="table-card">
+        <h3>Top Social Posts</h3>
+        <table id="topPostsTable">
+          <thead><tr><th>Platform</th><th>Content</th><th>Engagements</th><th>Impressions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data synthesized from Google Analytics, Social Media, Email Marketing, Paid Ads, and CRM sources.</p>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
